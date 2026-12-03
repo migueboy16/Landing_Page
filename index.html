@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Barangay — Bringing Barangay Services Closer to You</title>
+  <meta name="description" content="Smart Barangay is a fully digital Android mobile application designed to bring barangay services closer to residents. Request documents digitally, track progress in real-time, read announcements, and submit concerns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a2d6e;
+      --navy-deep: #072257;
+      --blue: #125be0;
+      --blue-bright: #1d70f5;
+      --blue-mid: #3a8cf8;
+      --sky: #dcebff;
+      --sky-soft: #eef5ff;
+      --sky-pill: #d3e5ff;
+      --ink: #17253d;
+      --muted: #4b5d7a;
+      --white: #ffffff;
+      --card-shadow: 0 12px 32px rgba(13, 56, 138, 0.09);
+      --phone-shadow: 0 26px 56px rgba(7, 34, 87, 0.28);
+      --nav-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: #f6faff;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ==================== STICKY NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(18, 91, 224, 0.1);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 8px 28px rgba(10, 45, 110, 0.09);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1f76ff 0%, #0b46ba 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(18, 91, 224, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .nav-brand-text span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--blue);
+      background: var(--sky-soft);
+    }
+
+    .nav-link.active {
+      color: var(--blue);
+      background: var(--sky);
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-download-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1361eb 0%, #0a368a 100%);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(14, 71, 181, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(14, 71, 181, 0.36);
+    }
+
+    .btn-download-nav svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(18, 91, 224, 0.2);
+      background: var(--sky-soft);
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .hamburger:hover {
+      background: var(--sky);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(18, 91, 224, 0.12);
+      box-shadow: 0 18px 40px rgba(10, 45, 110, 0.14);
+      padding: 14px 20px 20px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-link {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    /* ==================== SHARED SECTION STYLES ==================== */
+    section {
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: calc(var(--nav-h) - 2px);
+    }
+
+    .section-wave-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      z-index: 2;
+      line-height: 0;
+    }
+
+    .section-wave-bottom svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .corner-swoosh-tr {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 300px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hall-backdrop {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.16;
+    }
+
+    /* Signature hand-drawn underline */
+    .underline-accent {
+      position: relative;
+      display: inline-block;
+      color: var(--blue);
+    }
+
+    .underline-accent::after {
+      content: '';
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: -8px;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 18' fill='none'%3E%3Cpath d='M4 13C72 3.5 186 2.5 256 11.5' stroke='%231868F2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+      pointer-events: none;
+    }
+
+    /* Section Pill Badges */
+    .section-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-pill-row.centered {
+      justify-content: center;
+    }
+
+    .pill-line {
+      height: 1.5px;
+      width: 72px;
+      background: linear-gradient(90deg, rgba(24, 104, 242, 0.08), rgba(24, 104, 242, 0.35));
+      border-radius: 99px;
+    }
+
+    .pill-line.right {
+      background: linear-gradient(90deg, rgba(24, 104, 242, 0.35), rgba(24, 104, 242, 0.08));
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--sky-pill);
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Realistic Phone Frame */
+    .phone-frame {
+      position: relative;
+      background: #141923;
+      border-radius: 36px;
+      padding: 9px;
+      box-shadow:
+        0 0 0 2px #404b5e,
+        0 0 0 3px #121720,
+        var(--phone-shadow);
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 900 / 1948;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .phone-camera {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0d1117;
+      box-shadow: inset 0 0 0 2px #263042;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* 3 Sparkle Accent Lines */
+    .sparkle-burst {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ==================== SECTION 1: HOME (PHOTO 1) ==================== */
+    .hero-section {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 245, 255, 0.92) 48%, rgba(217, 234, 255, 0.95) 100%);
+      padding: 44px 0 132px;
+    }
+
+    .hero-hall-bg {
+      top: 12px;
+      left: 50%;
+      transform: translateX(-34%);
+      width: 560px;
+      opacity: 0.2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .hero-app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2179ff 0%, #0b47bb 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 30px rgba(15, 76, 194, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hero-brand-title {
+      font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .hero-brand-title::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      bottom: 0;
+      width: 170px;
+      height: 9px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' fill='none'%3E%3Cpath d='M3 8C54 2 118 11 177 4' stroke='%235AA2FF' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left / contain;
+    }
+
+    .hero-headline {
+      font-size: clamp(2rem, 3.35vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.06rem;
+      color: #243859;
+      max-width: 500px;
+      margin-bottom: 26px;
+      font-weight: 500;
+    }
+
+    .hero-mini-features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 495px;
+      margin-bottom: 28px;
+    }
+
+    .mini-feat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .mini-feat-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #dbeaff;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(18, 91, 224, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .mini-feat:hover .mini-feat-icon {
+      transform: translateY(-2px);
+      background: #cce1ff;
+    }
+
+    .mini-feat span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-card {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      padding: 11px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(10, 45, 110, 0.14);
+      border: 1.5px solid rgba(18, 91, 224, 0.16);
+      flex-shrink: 0;
+      cursor: zoom-in;
+      transition: transform 0.22s ease;
+    }
+
+    .qr-card:hover {
+      transform: scale(1.03);
+    }
+
+    .qr-card::before,
+    .qr-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-arrow-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      position: relative;
+    }
+
+    .hero-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0d449e 0%, #082b6e 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(8, 43, 110, 0.3);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .hero-download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(8, 43, 110, 0.38);
+    }
+
+    .hero-download-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-download-text strong {
+      display: block;
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-download-text small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: rgba(226, 239, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .curved-arrow-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-left: -10px;
+      margin-top: 2px;
+    }
+
+    /* 3-Phone Hero Showcase (exact Photo 1 arrangement) */
+    .hero-phones {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+      padding: 10px 0 18px;
+    }
+
+    .hero-phone-left {
+      width: 196px;
+      border-radius: 30px;
+      padding: 7px;
+      transform: perspective(1000px) rotateY(15deg) translateX(30px) translateY(18px);
+      z-index: 2;
+      opacity: 0.97;
+    }
+
+    .hero-phone-left .phone-screen {
+      border-radius: 23px;
+    }
+
+    .hero-phone-center {
+      width: 238px;
+      z-index: 4;
+      transform: translateY(-4px);
+    }
+
+    .hero-phone-right {
+      width: 196px;
+      border-radius: 30px;
+      padding: 7px;
+      transform: perspective(1000px) rotateY(-15deg) translateX(-30px) translateY(18px);
+      z-index: 2;
+      opacity: 0.97;
+    }
+
+    .hero-phone-right .phone-screen {
+      border-radius: 23px;
+    }
+
+    .hero-phone-left:hover {
+      transform: perspective(1000px) rotateY(8deg) translateX(22px) translateY(6px) scale(1.03);
+      z-index: 5;
+    }
+
+    .hero-phone-center:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    .hero-phone-right:hover {
+      transform: perspective(1000px) rotateY(-8deg) translateX(-22px) translateY(6px) scale(1.03);
+      z-index: 5;
+    }
+
+    /* ==================== SECTION 2: ABOUT (PHOTO 2) ==================== */
+    .about-section {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 65%, #eaf3ff 100%);
+      padding: 88px 0 132px;
+    }
+
+    .about-hall-bg {
+      top: 26px;
+      right: 2%;
+      width: 460px;
+      opacity: 0.16;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0;
+    }
+
+    .about-blue-blob {
+      position: absolute;
+      width: 340px;
+      height: 360px;
+      border-radius: 48% 52% 45% 55% / 54% 46% 54% 46%;
+      background: linear-gradient(145deg, #63a7ff 0%, #1a6cf2 55%, #0e52cc 100%);
+      left: 50%;
+      top: 52%;
+      transform: translate(-55%, -50%) rotate(-12deg);
+      opacity: 0.9;
+      z-index: 1;
+      box-shadow: 0 24px 60px rgba(26, 108, 242, 0.25);
+    }
+
+    .about-phone-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-phone {
+      width: 248px;
+      transform: rotate(-7deg);
+    }
+
+    .about-phone:hover {
+      transform: rotate(-3deg) translateY(-6px);
+    }
+
+    .about-sparkle {
+      top: -20px;
+      left: -34px;
+    }
+
+    .about-content .section-pill-row {
+      justify-content: center;
+    }
+
+    .about-heading {
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    .about-heading .accent-line {
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .about-body {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #213452;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .about-body strong {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .about-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .about-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .about-icon-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: #dcebff;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      box-shadow: 0 8px 18px rgba(18, 91, 224, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .about-icon-item:hover .about-icon-box {
+      transform: translateY(-3px);
+    }
+
+    .about-icon-item span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .about-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d7e7ff 0%, #e4f0ff 100%);
+      border: 1px solid rgba(18, 91, 224, 0.14);
+      box-shadow: 0 10px 24px rgba(18, 91, 224, 0.08);
+    }
+
+    .about-banner-icon {
+      color: var(--blue);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .about-banner-divider {
+      width: 2px;
+      height: 40px;
+      background: rgba(18, 91, 224, 0.35);
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .about-banner p {
+      font-size: 1.06rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.32;
+    }
+
+    /* ==================== SECTION 3: PURPOSE (PHOTO 3) ==================== */
+    .purpose-section {
+      background: linear-gradient(180deg, #f3f8ff 0%, #ffffff 48%, #edf5ff 100%);
+      padding: 88px 0 132px;
+    }
+
+    .purpose-hall-bg {
+      top: 18px;
+      right: 4%;
+      width: 500px;
+      opacity: 0.2;
+    }
+
+    .purpose-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 44px;
+      margin-bottom: 42px;
+    }
+
+    .purpose-heading {
+      font-size: clamp(2.1rem, 3.8vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .purpose-body {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: #213452;
+      margin-bottom: 26px;
+      font-weight: 500;
+      max-width: 540px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #d5e6ff 0%, #e5f0ff 100%);
+      border: 1px solid rgba(18, 91, 224, 0.14);
+      max-width: 530px;
+    }
+
+    .goal-icon {
+      color: var(--blue);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .goal-divider {
+      width: 2px;
+      height: 52px;
+      background: rgba(18, 91, 224, 0.35);
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .goal-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .goal-card p {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Purpose Right Visual — Real App Screenshots Framed */
+    .purpose-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 465px;
+    }
+
+    .purpose-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(35, 118, 255, 0.22) 0%, rgba(35, 118, 255, 0) 72%);
+      z-index: 1;
+    }
+
+    .purpose-phone-main {
+      width: 236px;
+      transform: rotate(-5deg) translateX(-18px);
+      z-index: 3;
+    }
+
+    .purpose-phone-main:hover {
+      transform: rotate(-2deg) translateX(-18px) translateY(-6px);
+    }
+
+    .purpose-phone-secondary {
+      width: 196px;
+      border-radius: 30px;
+      padding: 7px;
+      transform: rotate(5deg) translateX(-42px) translateY(34px);
+      z-index: 2;
+      margin-left: -20px;
+    }
+
+    .purpose-phone-secondary .phone-screen {
+      border-radius: 23px;
+    }
+
+    .purpose-phone-secondary:hover {
+      transform: rotate(2deg) translateX(-34px) translateY(22px) scale(1.03);
+      z-index: 4;
+    }
+
+    .purpose-sparkle {
+      top: 10px;
+      left: 16%;
+    }
+
+    .purpose-digital-chip {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(18, 91, 224, 0.15);
+      box-shadow: 0 12px 28px rgba(10, 45, 110, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .purpose-digital-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+    }
+
+    /* Purpose Bottom 4 Cards (exact Photo 3 strip) */
+    .purpose-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .purpose-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 18px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid rgba(18, 91, 224, 0.08);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .purpose-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(13, 56, 138, 0.14);
+    }
+
+    .purpose-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--sky-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .purpose-card h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .purpose-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ==================== SECTION 4: FEATURES (PHOTO 4) ==================== */
+    .features-section {
+      background:
+        radial-gradient(circle at 50% 10%, #ffffff 0%, #f1f7ff 58%, #e4f0ff 100%);
+      padding: 88px 0 136px;
+    }
+
+    .features-hall-bg {
+      top: 14px;
+      right: 1%;
+      width: 440px;
+      opacity: 0.18;
+    }
+
+    .features-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 46px;
+    }
+
+    .features-heading {
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .features-subtitle {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #213452;
+    }
+
+    /* Exact Photo 4 3-Column Hub */
+    .features-hub {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    .features-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 22px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(18, 91, 224, 0.28);
+      box-shadow: 0 16px 34px rgba(13, 56, 138, 0.14);
+    }
+
+    .feature-card.active {
+      border-color: var(--blue);
+      box-shadow: 0 16px 36px rgba(18, 91, 224, 0.18);
+    }
+
+    .feature-card-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--sky-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .feature-card.active .feature-card-icon {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .feature-blue-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1055d1 0%, #083794 100%);
+      color: #ffffff;
+      box-shadow: 0 16px 34px rgba(8, 55, 148, 0.28);
+    }
+
+    .feature-check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feature-blue-pill span {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* Center Phone in Features */
+    .features-phone-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .features-phone {
+      width: 248px;
+      transform: rotate(-4deg);
+    }
+
+    .features-phone:hover {
+      transform: rotate(-1deg) translateY(-4px);
+    }
+
+    .features-phone .phone-screen img {
+      transition: opacity 0.2s ease;
+    }
+
+    .features-sparkle {
+      top: -12px;
+      right: -12px;
+    }
+
+    .active-screen-badge {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(18, 91, 224, 0.16);
+      box-shadow: 0 8px 20px rgba(10, 45, 110, 0.09);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .active-screen-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* Real App Screens Strip inside Features (shows dashboard, document_request, request_timeline, announcements, concerns) */
+    .screens-showcase {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(18, 91, 224, 0.12);
+      border-radius: 26px;
+      padding: 26px 24px 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .screens-showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .screens-showcase-head h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .screens-showcase-head span {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .screen-thumb-card {
+      background: #ffffff;
+      border: 2px solid rgba(18, 91, 224, 0.1);
+      border-radius: 20px;
+      padding: 10px 10px 12px;
+      text-align: center;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .screen-thumb-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(18, 91, 224, 0.35);
+      box-shadow: 0 12px 24px rgba(10, 45, 110, 0.12);
+    }
+
+    .screen-thumb-card.active {
+      border-color: var(--blue);
+      background: var(--sky-soft);
+    }
+
+    .screen-thumb-bezel {
+      width: 100%;
+      background: #141923;
+      border-radius: 16px;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .screen-thumb-inner {
+      width: 100%;
+      aspect-ratio: 900 / 1948;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .screen-thumb-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .screen-thumb-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      background: linear-gradient(180deg, #083ea8 0%, #072663 100%);
+      color: #ffffff;
+      padding: 36px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .footer-brand small {
+      display: block;
+      font-size: 0.82rem;
+      color: rgba(219, 234, 255, 0.82);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(235, 243, 255, 0.9);
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(219, 234, 255, 0.78);
+    }
+
+    /* ==================== LIGHTBOX MODAL ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 22, 54, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 2000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-box img {
+      max-height: 80vh;
+      max-width: 88vw;
+      width: auto;
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+    }
+
+    .lightbox-caption {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .hero-logo-lockup {
+        justify-content: center;
+      }
+
+      .hero-brand-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-mini-features {
+        width: 100%;
+      }
+
+      .hero-cta-row {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .curved-arrow-note {
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+      }
+
+      .about-content {
+        text-align: center;
+      }
+
+      .about-banner {
+        justify-content: center;
+        text-align: left;
+      }
+
+      .purpose-top-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 42px;
+      }
+
+      .purpose-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .features-hub {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .features-phone-stage {
+        order: -1;
+      }
+
+      .screens-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --nav-h: 64px;
+      }
+
+      .navbar nav {
+        display: none;
+      }
+
+      .nav-inner {
+        gap: 8px;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .hamburger {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+      }
+
+      .btn-download-nav {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-section {
+        padding: 32px 0 108px;
+      }
+
+      .about-section,
+      .purpose-section,
+      .features-section {
+        padding: 64px 0 108px;
+      }
+
+      .section-wave-bottom {
+        height: 76px;
+      }
+
+      .corner-swoosh-tr {
+        width: 130px;
+        height: 115px;
+        opacity: 0.55;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-brand {
+        gap: 8px;
+      }
+
+      .nav-brand-text {
+        font-size: 0.94rem;
+      }
+
+      .nav-logo-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+
+      .nav-logo-badge svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .btn-download-nav {
+        padding: 8px 11px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .btn-download-nav svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .hero-app-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+
+      .hero-headline {
+        font-size: clamp(1.68rem, 6.8vw, 2.2rem);
+      }
+
+      .hero-subtitle {
+        font-size: 0.96rem;
+      }
+
+      .hero-download-btn {
+        padding: 13px 16px;
+        gap: 11px;
+        max-width: 100%;
+      }
+
+      .hero-download-text strong {
+        font-size: 0.95rem;
+      }
+
+      .hero-download-text small {
+        font-size: 0.74rem;
+      }
+
+      .hero-mini-features,
+      .about-icons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .hero-phones {
+        min-height: 340px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .hero-phone-center {
+        width: 156px;
+        border-radius: 24px;
+        padding: 6px;
+        flex-shrink: 0;
+      }
+
+      .hero-phone-center .phone-screen {
+        border-radius: 18px;
+      }
+
+      .hero-phone-left,
+      .hero-phone-right {
+        width: 116px;
+        border-radius: 20px;
+        padding: 5px;
+        flex-shrink: 0;
+      }
+
+      .hero-phone-left .phone-screen,
+      .hero-phone-right .phone-screen {
+        border-radius: 15px;
+      }
+
+      .hero-phone-left {
+        margin-right: -30px;
+        transform: perspective(900px) rotateY(14deg) translateY(14px);
+      }
+
+      .hero-phone-right {
+        margin-left: -30px;
+        transform: perspective(900px) rotateY(-14deg) translateY(14px);
+      }
+
+      .about-blue-blob {
+        width: 250px;
+        height: 260px;
+      }
+
+      .about-phone,
+      .features-phone {
+        width: 200px;
+      }
+
+      .about-banner {
+        border-radius: 22px;
+        padding: 16px 18px;
+        gap: 14px;
+      }
+
+      .about-banner p {
+        font-size: 0.94rem;
+      }
+
+      .purpose-visual {
+        min-height: 340px;
+        width: 100%;
+      }
+
+      .purpose-phone-main {
+        width: 168px;
+        transform: rotate(-4deg);
+        flex-shrink: 0;
+      }
+
+      .purpose-phone-secondary {
+        width: 136px;
+        margin-left: -36px;
+        transform: rotate(5deg) translateY(22px);
+        flex-shrink: 0;
+      }
+
+      .purpose-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .screens-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .screens-showcase {
+        padding: 18px 14px 20px;
+      }
+
+      .feature-card {
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .feature-card-icon {
+        width: 54px;
+        height: 54px;
+      }
+
+      .pill-line {
+        width: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-brand" aria-label="Smart Barangay Home">
+        <span class="nav-logo-badge">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4L4 11H28L16 4Z" fill="#FFFFFF"/>
+            <rect x="6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+            <rect x="11.6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+            <rect x="17.6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+            <rect x="23.2" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+            <circle cx="16" cy="21" r="2.2" fill="#FFFFFF"/>
+            <circle cx="10.5" cy="22" r="1.8" fill="#FFFFFF"/>
+            <circle cx="21.5" cy="22" r="1.8" fill="#FFFFFF"/>
+            <path d="M12.5 27C12.5 25 14 23.8 16 23.8C18 23.8 19.5 25 19.5 27H12.5Z" fill="#FFFFFF"/>
+            <path d="M7.5 27C7.5 25.4 8.8 24.4 10.5 24.4C11.4 24.4 12.2 24.7 12.7 25.3V27H7.5Z" fill="#FFFFFF"/>
+            <path d="M24.5 27H19.3V25.3C19.8 24.7 20.6 24.4 21.5 24.4C23.2 24.4 24.5 25.4 24.5 27Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="nav-brand-text">Smart <span>Barangay</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#purpose" class="nav-link" data-section="purpose">Purpose</a></li>
+          <li><a href="#features" class="nav-link" data-section="features">Features</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="PASTE_YOUR_GITHUB_APK_LINK_HERE" class="btn-download-nav apk-download-link" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          <span>Download App</span>
+        </a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="hamburgerIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="#home" class="nav-link active" data-section="home">Home</a>
+    <a href="#about" class="nav-link" data-section="about">About</a>
+    <a href="#purpose" class="nav-link" data-section="purpose">Purpose</a>
+    <a href="#features" class="nav-link" data-section="features">Features</a>
+  </div>
+
+  <main>
+
+    <!-- ==================== SECTION 1: HOME (PHOTO 1) ==================== -->
+    <section id="home" class="hero-section">
+      <!-- Top-right curved blue corner swoosh -->
+      <svg class="corner-swoosh-tr" viewBox="0 0 340 300" fill="none" aria-hidden="true">
+        <path d="M140 0H340V270C275 180 218 82 140 0Z" fill="#0B4FC7" opacity="0.92"/>
+        <path d="M100 0H148C222 86 278 184 340 264V300C258 205 186 96 100 0Z" fill="#3B8DF8" opacity="0.88"/>
+      </svg>
+
+      <!-- Subtle Barangay Hall architectural silhouette -->
+      <svg class="hall-backdrop hero-hall-bg" viewBox="0 0 560 320" fill="none" aria-hidden="true">
+        <path d="M280 24L95 104H465L280 24Z" fill="#5D92DB"/>
+        <rect x="115" y="104" width="330" height="22" fill="#467ECC"/>
+        <rect x="132" y="126" width="296" height="170" fill="#8BB7EF"/>
+        <rect x="148" y="126" width="22" height="170" fill="#E8F2FF"/>
+        <rect x="218" y="126" width="22" height="170" fill="#E8F2FF"/>
+        <rect x="320" y="126" width="22" height="170" fill="#E8F2FF"/>
+        <rect x="390" y="126" width="22" height="170" fill="#E8F2FF"/>
+        <rect x="255" y="196" width="50" height="100" rx="4" fill="#467ECC"/>
+        <rect x="176" y="154" width="32" height="44" rx="2" fill="#467ECC"/>
+        <rect x="352" y="154" width="32" height="44" rx="2" fill="#467ECC"/>
+        <circle cx="280" cy="70" r="14" fill="#E8F2FF"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div class="hero-left">
+            <div class="hero-logo-lockup">
+              <div class="hero-app-icon">
+                <svg width="52" height="52" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <path d="M20 5L5 14H35L20 5Z" fill="#FFFFFF"/>
+                  <rect x="7" y="15.5" width="3.4" height="8.5" rx="1.2" fill="#FFFFFF"/>
+                  <rect x="14.2" y="15.5" width="3.4" height="8.5" rx="1.2" fill="#FFFFFF"/>
+                  <rect x="22.4" y="15.5" width="3.4" height="8.5" rx="1.2" fill="#FFFFFF"/>
+                  <rect x="29.6" y="15.5" width="3.4" height="8.5" rx="1.2" fill="#FFFFFF"/>
+                  <circle cx="20" cy="26" r="2.8" fill="#FFFFFF"/>
+                  <circle cx="13" cy="27.2" r="2.2" fill="#FFFFFF"/>
+                  <circle cx="27" cy="27.2" r="2.2" fill="#FFFFFF"/>
+                  <path d="M15.4 33.8C15.4 31.2 17.4 29.5 20 29.5C22.6 29.5 24.6 31.2 24.6 33.8H15.4Z" fill="#FFFFFF"/>
+                  <path d="M9.2 33.8C9.2 31.8 10.8 30.4 13 30.4C14.1 30.4 15.1 30.8 15.8 31.6V33.8H9.2Z" fill="#FFFFFF"/>
+                  <path d="M30.8 33.8H24.2V31.6C24.9 30.8 25.9 30.4 27 30.4C29.2 30.4 30.8 31.8 30.8 33.8Z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div class="hero-brand-title">Smart<br />Barangay</div>
+            </div>
+
+            <h1 class="hero-headline">Bringing Barangay Services<br />Closer to You</h1>
+
+            <p class="hero-subtitle">
+              Access barangay services, submit document requests, monitor application status, and stay updated with important announcements.
+            </p>
+
+            <!-- 4 Mini Icons Row (exact Photo 1 order) -->
+            <div class="hero-mini-features">
+              <div class="mini-feat">
+                <div class="mini-feat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v1.8H8V12zm0 4h6v1.8H8V16z"/>
+                  </svg>
+                </div>
+                <span>Document<br />Requests</span>
+              </div>
+              <div class="mini-feat">
+                <div class="mini-feat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8.5 12.2l2.4 2.4 4.8-5.1"/>
+                  </svg>
+                </div>
+                <span>Request<br />Tracking</span>
+              </div>
+              <div class="mini-feat">
+                <div class="mini-feat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6.5-6v-5a6.5 6.5 0 0 0-5-6.32V4a1.5 1.5 0 1 0-3 0v.68A6.5 6.5 0 0 0 5.5 11v5L3.8 17.7a.8.8 0 0 0 .56 1.36h15.28a.8.8 0 0 0 .56-1.36L18.5 16z"/>
+                  </svg>
+                </div>
+                <span>Announcements</span>
+              </div>
+              <div class="mini-feat">
+                <div class="mini-feat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.8H4.5V20z"/>
+                  </svg>
+                </div>
+                <span>Resident<br />Account</span>
+              </div>
+            </div>
+
+            <!-- Real QR Code + Download CTA Row -->
+            <div class="hero-cta-row">
+              <div class="qr-card" data-lightbox="references/SBS-QR.png" data-caption="Scan to Download Smart Barangay (Android APK)">
+                <img
+                  src="references/SBS-QR.png"
+                  alt="Smart Barangay Android APK QR Code"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='SBS-QR.png';}"
+                />
+              </div>
+
+              <div class="qr-arrow-wrap">
+                <a href="PASTE_YOUR_GITHUB_APK_LINK_HERE" class="hero-download-btn apk-download-link" download>
+                  <span class="hero-download-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 4v12"/>
+                      <path d="M7 11l5 5 5-5"/>
+                      <path d="M5 20h14"/>
+                    </svg>
+                  </span>
+                  <span class="hero-download-text">
+                    <strong>Download the<br />Smart Barangay App</strong>
+                    <small>Scan the QR code or tap for Android APK</small>
+                  </span>
+                </a>
+                <div class="curved-arrow-note">
+                  <svg width="34" height="20" viewBox="0 0 38 22" fill="none" aria-hidden="true">
+                    <path d="M35 3C26 14 14 15 4 10" stroke="#0B3A8A" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M9 5L3.5 9.8L8.2 15.4" stroke="#0B3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Android APK &bull; 100% Digital</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3-Phone Fan Showcase using REAL SET 2 screenshots -->
+          <div class="hero-phones" aria-label="Smart Barangay real mobile app screens">
+            <div class="phone-frame hero-phone-left" data-lightbox="references/concerns.jpg" data-caption="My Concerns — Submit concerns directly to the barangay">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  src="references/concerns.jpg"
+                  alt="Smart Barangay My Concerns Screen"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='concerns.jpg';}"
+                />
+              </div>
+            </div>
+
+            <div class="phone-frame hero-phone-center" data-lightbox="references/login.jpg" data-caption="Welcome to Smart Barangay System — Resident Login">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  src="references/login.jpg"
+                  alt="Smart Barangay Resident Login Screen"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='login.jpg';}"
+                />
+              </div>
+            </div>
+
+            <div class="phone-frame hero-phone-right" data-lightbox="references/announcements.jpg" data-caption="Announcements — Official barangay advisories and updates">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  src="references/announcements.jpg"
+                  alt="Smart Barangay Announcements Screen"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='announcements.jpg';}"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Blue Bottom Wave -->
+      <div class="section-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,78 C240,122 520,108 790,62 C1040,20 1265,24 1440,56 L1440,120 L0,120 Z" fill="#3B8DF8" opacity="0.65"/>
+          <path d="M0,92 C290,128 600,98 890,52 C1115,18 1310,28 1440,48 L1440,120 L0,120 Z" fill="#0D52CE"/>
+          <path d="M0,106 C360,126 780,82 1440,86 L1440,120 L0,120 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ABOUT (PHOTO 2) ==================== -->
+    <section id="about" class="about-section">
+      <!-- Subtle Barangay Hall Illustration -->
+      <svg class="hall-backdrop about-hall-bg" viewBox="0 0 460 280" fill="none" aria-hidden="true">
+        <rect x="200" y="10" width="4" height="58" fill="#5D92DB"/>
+        <path d="M204 12L236 22L204 34V12Z" fill="#5D92DB"/>
+        <path d="M240 42L84 110H396L240 42Z" fill="#5D92DB"/>
+        <rect x="104" y="110" width="272" height="150" fill="#9BC3F4"/>
+        <rect x="122" y="110" width="20" height="150" fill="#EFF6FF"/>
+        <rect x="184" y="110" width="20" height="150" fill="#EFF6FF"/>
+        <rect x="276" y="110" width="20" height="150" fill="#EFF6FF"/>
+        <rect x="338" y="110" width="20" height="150" fill="#EFF6FF"/>
+        <rect x="218" y="176" width="44" height="84" rx="4" fill="#5D92DB"/>
+      </svg>
+
+      <div class="container">
+        <div class="about-grid">
+          <!-- Left Column: Tilted Real Dashboard Screenshot -->
+          <div class="about-visual">
+            <div class="about-blue-blob" aria-hidden="true"></div>
+            <div class="about-phone-wrap">
+              <svg class="sparkle-burst about-sparkle" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M28 6L24 18" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M12 16L20 24" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M6 31L18 32" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+              <div class="phone-frame about-phone" data-lightbox="references/dashboard.jpg" data-caption="My Dashboard — Resident portal overview and recent activity">
+                <span class="phone-camera"></span>
+                <div class="phone-screen">
+                  <img
+                    src="references/dashboard.jpg"
+                    alt="Smart Barangay Resident Dashboard Screen"
+                    onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dashboard.jpg';}"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Exact Photo 2 Copy & Icons -->
+          <div class="about-content">
+            <div class="section-pill-row">
+              <span class="pill-line" aria-hidden="true"></span>
+              <span class="section-pill">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="#125BE0" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <rect x="11" y="10.5" width="2" height="6.5" rx="1" fill="#FFFFFF"/>
+                  <circle cx="12" cy="7.5" r="1.2" fill="#FFFFFF"/>
+                </svg>
+                About the App
+              </span>
+              <span class="pill-line right" aria-hidden="true"></span>
+            </div>
+
+            <h2 class="about-heading">
+              What is<br />
+              <span class="accent-line underline-accent">Smart Barangay?</span>
+            </h2>
+
+            <p class="about-body">
+              Smart Barangay is a mobile application designed to bring barangay services <strong>closer to you</strong>. It helps residents easily access public services, submit document requests, and stay updated with the latest announcements.
+            </p>
+
+            <div class="about-icons-grid">
+              <div class="about-icon-item">
+                <div class="about-icon-box">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v1.8H8V12zm0 4h6v1.8H8V16z"/>
+                  </svg>
+                </div>
+                <span>Easy<br />Document<br />Requests</span>
+              </div>
+              <div class="about-icon-item">
+                <div class="about-icon-box">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                  </svg>
+                </div>
+                <span>Track Your<br />Requests</span>
+              </div>
+              <div class="about-icon-item">
+                <div class="about-icon-box">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6.5-6v-5a6.5 6.5 0 0 0-5-6.32V4a1.5 1.5 0 1 0-3 0v.68A6.5 6.5 0 0 0 5.5 11v5L3.8 17.7a.8.8 0 0 0 .56 1.36h15.28a.8.8 0 0 0 .56-1.36L18.5 16z"/>
+                  </svg>
+                </div>
+                <span>Get the Latest<br />Announcements</span>
+              </div>
+              <div class="about-icon-item">
+                <div class="about-icon-box">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="9" cy="8.5" r="3.4"/>
+                    <path d="M2.5 19.5c0-3 2.8-5 6.5-5s6.5 2 6.5 5v.5h-13v-.5z"/>
+                    <circle cx="16.5" cy="9.5" r="2.6"/>
+                    <path d="M15.8 14.8c2.6.4 5.2 1.9 5.2 4.7v.5h-4.5v-.5c0-1.9-.6-3.4-1.7-4.4.3-.1.6-.2 1-.3z"/>
+                  </svg>
+                </div>
+                <span>Manage Your<br />Account</span>
+              </div>
+            </div>
+
+            <div class="about-banner">
+              <div class="about-banner-icon">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 17l-1.5 1.5a2.1 2.1 0 0 1-3-3L8 14"/>
+                  <path d="M14 14l1.5 1.5a2.1 2.1 0 0 1-3 3L11 17"/>
+                  <path d="M2 11l5-5 4 3 4-3 7 6-4 4-3.5-2.5"/>
+                  <path d="M2 11l4 4"/>
+                  <path d="M15 11l-3 3"/>
+                </svg>
+              </div>
+              <div class="about-banner-divider" aria-hidden="true"></div>
+              <p>A Smarter, More Convenient Barangay for a Better Community</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Blue Bottom Wave -->
+      <div class="section-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,48 C280,104 620,114 960,72 C1180,44 1340,46 1440,60 L1440,120 L0,120 Z" fill="#3B8DF8" opacity="0.58"/>
+          <path d="M0,66 C320,118 660,112 1020,70 C1230,46 1365,52 1440,66 L1440,120 L0,120 Z" fill="#0B4EC9"/>
+          <path d="M0,96 C460,126 980,76 1440,94 L1440,120 L0,120 Z" fill="#F3F8FF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: PURPOSE (PHOTO 3) ==================== -->
+    <section id="purpose" class="purpose-section">
+      <!-- Top-right curved blue accent -->
+      <svg class="corner-swoosh-tr" viewBox="0 0 340 260" fill="none" aria-hidden="true">
+        <path d="M188 0H340V190C295 120 245 52 188 0Z" fill="#0B4FC7" opacity="0.92"/>
+        <path d="M152 0H194C250 54 298 122 340 186V224C282 146 220 68 152 0Z" fill="#3B8DF8" opacity="0.86"/>
+      </svg>
+
+      <!-- Subtle Barangay Hall Illustration -->
+      <svg class="hall-backdrop purpose-hall-bg" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+        <path d="M260 22L82 102H438L260 22Z" fill="#5D92DB"/>
+        <rect x="102" y="102" width="316" height="20" fill="#467ECC"/>
+        <rect x="120" y="122" width="280" height="162" fill="#8BB7EF"/>
+        <rect x="138" y="122" width="22" height="162" fill="#EEF5FF"/>
+        <rect x="206" y="122" width="22" height="162" fill="#EEF5FF"/>
+        <rect x="292" y="122" width="22" height="162" fill="#EEF5FF"/>
+        <rect x="360" y="122" width="22" height="162" fill="#EEF5FF"/>
+        <rect x="236" y="190" width="48" height="94" rx="4" fill="#467ECC"/>
+      </svg>
+
+      <div class="container">
+        <div class="purpose-top-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="section-pill-row">
+              <span class="section-pill">Purpose and Overview</span>
+              <span class="pill-line right" aria-hidden="true"></span>
+            </div>
+
+            <h2 class="purpose-heading">
+              A Smarter Way to<br />
+              Access <span class="underline-accent">Barangay Services</span>
+            </h2>
+
+            <p class="purpose-body">
+              Smart Barangay is a mobile application designed to make barangay services more accessible and convenient for all residents. It helps simplify document requests, improve communication, and build a more connected and responsive community.
+            </p>
+
+            <div class="goal-card">
+              <div class="goal-icon">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                  <path d="M21 3l-6.5 6.5"/>
+                  <path d="M17 3h4v4"/>
+                </svg>
+              </div>
+              <div class="goal-divider" aria-hidden="true"></div>
+              <div>
+                <h3>Our Goal</h3>
+                <p>A more accessible, efficient, and transparent barangay for a better community.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Real App Screenshots (Request Timeline + Document Request) -->
+          <div class="purpose-visual">
+            <div class="purpose-glow" aria-hidden="true"></div>
+            <svg class="sparkle-burst purpose-sparkle" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M28 6L24 18" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M12 16L20 24" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M6 31L18 32" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="phone-frame purpose-phone-main" data-lightbox="references/request_timeline.jpg" data-caption="Request Timeline — Fully digital verification, GCash payment, and PDF delivery">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  src="references/request_timeline.jpg"
+                  alt="Smart Barangay Request Timeline Screen"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='request_timeline.jpg';}"
+                />
+              </div>
+            </div>
+
+            <div class="phone-frame purpose-phone-secondary" data-lightbox="references/document_request.jpg" data-caption="My Requests — Request and manage barangay documents online">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  src="references/document_request.jpg"
+                  alt="Smart Barangay Document Requests Screen"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='document_request.jpg';}"
+                />
+              </div>
+            </div>
+
+            <div class="purpose-digital-chip">
+              <span class="purpose-digital-dot" aria-hidden="true"></span>
+              <span>100% Digital PDF Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 4 Cards Row (exact Photo 3 cards) -->
+        <div class="purpose-cards-grid">
+          <div class="purpose-card">
+            <div class="purpose-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v1.8H8V12zm0 4h6v1.8H8V16z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Simplify Document Requests</h4>
+              <p>Get barangay documents digitally with ease.</p>
+            </div>
+          </div>
+
+          <div class="purpose-card">
+            <div class="purpose-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Track Your Requests</h4>
+              <p>Monitor the status in real-time.</p>
+            </div>
+          </div>
+
+          <div class="purpose-card">
+            <div class="purpose-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 4.5v13l-9.5-3.4H5.2A1.7 1.7 0 0 1 3.5 12.4v-2.8a1.7 1.7 0 0 1 1.7-1.7h3.3L18 4.5zm-11 10.7h2.3l1 3.8H8l-1-3.8zm13-6.4a4.2 4.2 0 0 1 0 6.4v-6.4z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Receive Announcements</h4>
+              <p>Stay updated with important news.</p>
+            </div>
+          </div>
+
+          <div class="purpose-card">
+            <div class="purpose-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="9" cy="8.5" r="3.4"/>
+                <path d="M2.5 19.5c0-3 2.8-5 6.5-5s6.5 2 6.5 5v.5h-13v-.5z"/>
+                <circle cx="16.5" cy="9.5" r="2.6"/>
+                <path d="M15.8 14.8c2.6.4 5.2 1.9 5.2 4.7v.5h-4.5v-.5c0-1.9-.6-3.4-1.7-4.4.3-.1.6-.2 1-.3z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>A More Connected Community</h4>
+              <p>A stronger and united barangay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Blue Bottom Wave -->
+      <div class="section-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,74 C290,28 620,104 980,68 C1190,46 1350,42 1440,56 L1440,120 L0,120 Z" fill="#4E9BF9" opacity="0.62"/>
+          <path d="M0,88 C330,44 650,114 1030,78 C1240,58 1365,58 1440,70 L1440,120 L0,120 Z" fill="#0D52CE"/>
+          <path d="M0,104 C440,122 920,86 1440,104 L1440,120 L0,120 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: FEATURES (PHOTO 4) ==================== -->
+    <section id="features" class="features-section">
+      <!-- Subtle Barangay Hall Illustration -->
+      <svg class="hall-backdrop features-hall-bg" viewBox="0 0 460 280" fill="none" aria-hidden="true">
+        <path d="M240 28L76 102H404L240 28Z" fill="#5D92DB"/>
+        <rect x="96" y="102" width="288" height="162" fill="#9BC3F4"/>
+        <rect x="118" y="102" width="20" height="162" fill="#EFF6FF"/>
+        <rect x="184" y="102" width="20" height="162" fill="#EFF6FF"/>
+        <rect x="276" y="102" width="20" height="162" fill="#EFF6FF"/>
+        <rect x="342" y="102" width="20" height="162" fill="#EFF6FF"/>
+        <rect x="218" y="176" width="44" height="88" rx="4" fill="#5D92DB"/>
+      </svg>
+
+      <div class="container">
+        <div class="features-header">
+          <div class="section-pill-row centered">
+            <span class="pill-line" aria-hidden="true"></span>
+            <span class="section-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#125BE0" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+              </svg>
+              App Features
+            </span>
+            <span class="pill-line right" aria-hidden="true"></span>
+          </div>
+
+          <h2 class="features-heading">
+            Everything You Need in <span class="underline-accent">One App</span>
+          </h2>
+          <p class="features-subtitle">
+            Smart Barangay brings essential barangay services right at your fingertips.
+          </p>
+        </div>
+
+        <!-- Exact Photo 4 3-Column Feature Hub -->
+        <div class="features-hub">
+          <!-- Left Column: 3 Cards -->
+          <div class="features-col">
+            <button type="button" class="feature-card active" data-screen="references/document_request.jpg" data-fallback="document_request.jpg" data-label="Document Requests">
+              <span class="feature-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v1.8H8V12zm0 4h6v1.8H8V16z"/>
+                </svg>
+              </span>
+              <span>
+                <h3>Document Requests</h3>
+                <p>Request barangay documents quickly and easily through your mobile phone.</p>
+              </span>
+            </button>
+
+            <button type="button" class="feature-card" data-screen="references/request_timeline.jpg" data-fallback="request_timeline.jpg" data-label="Request Tracking">
+              <span class="feature-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15.5 14"/>
+                </svg>
+              </span>
+              <span>
+                <h3>Request Tracking</h3>
+                <p>Monitor the status of your document requests in real-time.</p>
+              </span>
+            </button>
+
+            <button type="button" class="feature-card" data-screen="references/announcements.jpg" data-fallback="announcements.jpg" data-label="Barangay Announcements">
+              <span class="feature-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 4.5v13l-9.5-3.4H5.2A1.7 1.7 0 0 1 3.5 12.4v-2.8a1.7 1.7 0 0 1 1.7-1.7h3.3L18 4.5zm-11 10.7h2.3l1 3.8H8l-1-3.8zm13-6.4a4.2 4.2 0 0 1 0 6.4v-6.4z"/>
+                </svg>
+              </span>
+              <span>
+                <h3>Barangay Announcements</h3>
+                <p>Stay updated with the latest news, announcements, and important reminders.</p>
+              </span>
+            </button>
+          </div>
+
+          <!-- Center Phone Preview (Interactive with real screenshots) -->
+          <div class="features-phone-stage">
+            <svg class="sparkle-burst features-sparkle" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M18 8L15 20" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M34 15L24 24" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M40 31L28 32" stroke="#1463F3" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="phone-frame features-phone" id="featurePhoneFrame" data-lightbox="references/document_request.jpg" data-caption="Document Requests — Smart Barangay App">
+              <span class="phone-camera"></span>
+              <div class="phone-screen">
+                <img
+                  id="featurePhoneImg"
+                  src="references/document_request.jpg"
+                  alt="Smart Barangay Feature Preview"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback||'document_request.jpg';}"
+                />
+              </div>
+            </div>
+
+            <div class="active-screen-badge" id="activeScreenBadge">
+              <span class="active-screen-dot" aria-hidden="true"></span>
+              <span>Viewing: Document Requests</span>
+            </div>
+          </div>
+
+          <!-- Right Column: 2 Cards + Deep Blue Pill -->
+          <div class="features-col">
+            <button type="button" class="feature-card" data-screen="references/concerns.jpg" data-fallback="concerns.jpg" data-label="My Concerns">
+              <span class="feature-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 4h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.2V15H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 4h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1v2.6L16.2 19H11a2 2 0 0 1-1.9-1.4H15a3.5 3.5 0 0 0 3.5-3.5V8z"/>
+                </svg>
+              </span>
+              <span>
+                <h3>My Concerns</h3>
+                <p>Send your concerns or feedback to the barangay office anytime.</p>
+              </span>
+            </button>
+
+            <button type="button" class="feature-card" data-screen="references/dashboard.jpg" data-fallback="dashboard.jpg" data-label="Resident Account">
+              <span class="feature-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="9" cy="8.5" r="3.4"/>
+                  <path d="M2.5 19.5c0-3 2.8-5 6.5-5s6.5 2 6.5 5v.5h-13v-.5z"/>
+                  <circle cx="16.5" cy="9.5" r="2.6"/>
+                  <path d="M15.8 14.8c2.6.4 5.2 1.9 5.2 4.7v.5h-4.5v-.5c0-1.9-.6-3.4-1.7-4.4.3-.1.6-.2 1-.3z"/>
+                </svg>
+              </span>
+              <span>
+                <h3>Resident Account</h3>
+                <p>Manage your account and personal information easily.</p>
+              </span>
+            </button>
+
+            <div class="feature-blue-pill">
+              <span class="feature-check-circle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span>A More Convenient<br />and Connected Barangay</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visible Real App Screens Gallery (Dashboard, Document Request, Request Timeline, Announcements, Concerns) -->
+        <div class="screens-showcase">
+          <div class="screens-showcase-head">
+            <h3>Real Smart Barangay App Screens</h3>
+            <span>Tap any screen to preview it inside the phone above or zoom in</span>
+          </div>
+          <div class="screens-grid">
+            <button type="button" class="screen-thumb-card" data-screen="references/dashboard.jpg" data-fallback="dashboard.jpg" data-label="Resident Account">
+              <span class="screen-thumb-bezel">
+                <span class="screen-thumb-inner">
+                  <img src="references/dashboard.jpg" alt="Dashboard screen" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dashboard.jpg';}" />
+                </span>
+              </span>
+              <span class="screen-thumb-label">Dashboard</span>
+            </button>
+
+            <button type="button" class="screen-thumb-card active" data-screen="references/document_request.jpg" data-fallback="document_request.jpg" data-label="Document Requests">
+              <span class="screen-thumb-bezel">
+                <span class="screen-thumb-inner">
+                  <img src="references/document_request.jpg" alt="Document Request screen" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='document_request.jpg';}" />
+                </span>
+              </span>
+              <span class="screen-thumb-label">Document Request</span>
+            </button>
+
+            <button type="button" class="screen-thumb-card" data-screen="references/request_timeline.jpg" data-fallback="request_timeline.jpg" data-label="Request Tracking">
+              <span class="screen-thumb-bezel">
+                <span class="screen-thumb-inner">
+                  <img src="references/request_timeline.jpg" alt="Request Timeline screen" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='request_timeline.jpg';}" />
+                </span>
+              </span>
+              <span class="screen-thumb-label">Request Timeline</span>
+            </button>
+
+            <button type="button" class="screen-thumb-card" data-screen="references/announcements.jpg" data-fallback="announcements.jpg" data-label="Barangay Announcements">
+              <span class="screen-thumb-bezel">
+                <span class="screen-thumb-inner">
+                  <img src="references/announcements.jpg" alt="Announcements screen" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='announcements.jpg';}" />
+                </span>
+              </span>
+              <span class="screen-thumb-label">Announcements</span>
+            </button>
+
+            <button type="button" class="screen-thumb-card" data-screen="references/concerns.jpg" data-fallback="concerns.jpg" data-label="My Concerns">
+              <span class="screen-thumb-bezel">
+                <span class="screen-thumb-inner">
+                  <img src="references/concerns.jpg" alt="My Concerns screen" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='concerns.jpg';}" />
+                </span>
+              </span>
+              <span class="screen-thumb-label">My Concerns</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Blue Bottom Wave transitioning into Footer -->
+      <div class="section-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,62 C320,18 680,104 1060,64 C1245,44 1365,36 1440,42 L1440,120 L0,120 Z" fill="#3B8DF8" opacity="0.72"/>
+          <path d="M0,78 C340,34 700,114 1085,74 C1265,54 1375,52 1440,62 L1440,120 L0,120 Z" fill="#083EA8"/>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo-badge">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4L4 11H28L16 4Z" fill="#FFFFFF"/>
+              <rect x="6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+              <rect x="11.6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+              <rect x="17.6" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+              <rect x="23.2" y="12.5" width="2.8" height="7" rx="1" fill="#FFFFFF"/>
+              <circle cx="16" cy="21" r="2.2" fill="#FFFFFF"/>
+              <path d="M12.5 27C12.5 25 14 23.8 16 23.8C18 23.8 19.5 25 19.5 27H12.5Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Smart Barangay System</strong>
+            <small>Brgy. Don Felipe Larrazabal, Ormoc City</small>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#purpose">Purpose</a>
+          <a href="#features">Features</a>
+          <a href="PASTE_YOUR_GITHUB_APK_LINK_HERE" class="apk-download-link" download>Download Android APK</a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 Smart Barangay System. Fully Digital Resident Portal (Android APK).</span>
+        <span>Capstone Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCREENSHOT LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="App screen preview">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img id="lightboxImg" src="" alt="Preview" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your GitHub APK download URL inside the quotes below
+    // =========================================================================
+    const APK_DOWNLOAD_URL = "PASTE_YOUR_GITHUB_APK_LINK_HERE";
+
+    document.querySelectorAll(".apk-download-link").forEach((link) => {
+      link.setAttribute("href", APK_DOWNLOAD_URL);
+      link.addEventListener("click", (e) => {
+        if (APK_DOWNLOAD_URL === "PASTE_YOUR_GITHUB_APK_LINK_HERE" || !APK_DOWNLOAD_URL.trim()) {
+          e.preventDefault();
+          alert("Please replace PASTE_YOUR_GITHUB_APK_LINK_HERE in index.html with your actual GitHub APK download link.");
+        }
+      });
+    });
+
+    // ==================== STICKY NAVBAR SHADOW & MOBILE MENU ====================
+    const navbar = document.getElementById("navbar");
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860) closeMobileMenu();
+    });
+
+    // ==================== ACTIVE NAV LINK SCROLL-SPY ====================
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const navLinks = Array.from(document.querySelectorAll(".nav-link[data-section]"));
+
+    function setActiveNav(sectionId) {
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.section === sectionId);
+      });
+    }
+
+    function updateScrollState() {
+      navbar.classList.toggle("scrolled", window.scrollY > 10);
+
+      const scrollPos = window.scrollY + navbar.offsetHeight + 120;
+      let currentId = sections[0].id;
+
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        currentId = sections[sections.length - 1].id;
+      }
+
+      setActiveNav(currentId);
+    }
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("load", updateScrollState);
+
+    // ==================== FEATURES INTERACTIVE PHONE SWITCHER ====================
+    const featureCards = Array.from(document.querySelectorAll(".feature-card[data-screen]"));
+    const screenThumbs = Array.from(document.querySelectorAll(".screen-thumb-card[data-screen]"));
+    const featurePhoneImg = document.getElementById("featurePhoneImg");
+    const featurePhoneFrame = document.getElementById("featurePhoneFrame");
+    const activeScreenBadge = document.getElementById("activeScreenBadge");
+
+    function selectFeatureScreen(src, fallback, label) {
+      featurePhoneImg.style.opacity = "0.35";
+      setTimeout(() => {
+        delete featurePhoneImg.dataset.fb;
+        featurePhoneImg.dataset.fallback = fallback;
+        featurePhoneImg.src = src;
+        featurePhoneImg.alt = label + " screen";
+        featurePhoneImg.style.opacity = "1";
+      }, 110);
+
+      featurePhoneFrame.dataset.lightbox = src;
+      featurePhoneFrame.dataset.caption = label + " — Smart Barangay App";
+      activeScreenBadge.querySelector("span:last-child").textContent = "Viewing: " + label;
+
+      featureCards.forEach((c) => c.classList.toggle("active", c.dataset.screen === src));
+      screenThumbs.forEach((t) => t.classList.toggle("active", t.dataset.screen === src));
+    }
+
+    featureCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        selectFeatureScreen(card.dataset.screen, card.dataset.fallback, card.dataset.label);
+      });
+    });
+
+    screenThumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        selectFeatureScreen(thumb.dataset.screen, thumb.dataset.fallback, thumb.dataset.label);
+      });
+    });
+
+    // ==================== LIGHTBOX FOR REAL SCREENSHOTS & QR ====================
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openLightbox(src, caption) {
+      delete lightboxImg.dataset.fb;
+      lightboxImg.onerror = function () {
+        if (!this.dataset.fb) {
+          this.dataset.fb = 1;
+          this.src = src.replace(/^references\//, "");
+        }
+      };
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || "";
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-lightbox]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.lightbox, el.dataset.caption);
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeMobileMenu();
+      }
+    });
+  </script>
+</body>
+</html>
